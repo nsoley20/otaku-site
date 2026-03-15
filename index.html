@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OTAKU — La Guilde</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0a0a0a;
+  --paper: #f0ebe0;
+  --red: #c0392b;
+  --gold: #c9940a;
+  --muted: #665a4e;
+  --card: #0e0e0e;
+  --line: #1e1e1e;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:var(--ink); color:var(--paper); font-family:'Crimson Pro',serif; overflow-x:hidden; }
+body::before { content:''; position:fixed; inset:0; pointer-events:none; z-index:9998; opacity:.35; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E"); }
+nav { position:fixed; top:0; width:100%; z-index:200; display:flex; justify-content:space-between; align-items:center; padding:.9rem 2.5rem; background:rgba(10,10,10,.95); border-bottom:1px solid var(--line); backdrop-filter:blur(12px); }
+.nav-logo { font-family:'Bebas Neue'; font-size:1.9rem; letter-spacing:.1em; color:var(--red); }
+.nav-links { display:flex; gap:1.8rem; list-style:none; }
+.nav-links a { font-family:'Noto Sans JP'; font-size:.65rem; letter-spacing:.15em; text-transform:uppercase; text-decoration:none; color:#777; transition:color .2s; }
+.nav-links a:hover { color:var(--paper); }
+#hero { min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; position:relative; padding:7rem 2rem 4rem; overflow:hidden; }
+.hero-bg { position:absolute; inset:0; background:radial-gradient(ellipse 80% 70% at 50% 60%, #1c0000 0%, #0a0a0a 70%); }
+.hero-kanji { position:absolute; font-family:'Noto Sans JP'; font-weight:700; font-size:clamp(10rem,28vw,26rem); color:rgba(192,57,43,.05); top:50%; left:50%; transform:translate(-50%,-50%); user-select:none; line-height:1; pointer-events:none; }
+.hero-content { position:relative; z-index:2; }
+.hero-eyebrow { font-family:'Noto Sans JP'; font-size:.65rem; letter-spacing:.45em; text-transform:uppercase; color:var(--red); margin-bottom:1.5rem; opacity:0; animation:fadeUp .8s .2s forwards; }
+.hero-title { font-family:'Bebas Neue'; font-size:clamp(5rem,20vw,16rem); letter-spacing:.04em; line-height:.88; color:var(--paper); opacity:0; animation:fadeUp .8s .4s forwards; }
+.hero-title span { color:var(--red); }
+.hero-sub { font-family:'Crimson Pro'; font-style:italic; font-size:clamp(1rem,2.5vw,1.35rem); color:#999; margin-top:1.5rem; max-width:620px; opacity:0; animation:fadeUp .8s .6s forwards; }
+.hero-rule { width:2.5rem; height:2px; background:var(--red); margin:2rem auto; opacity:0; animation:fadeUp .8s .8s forwards; }
+.hero-founding { font-family:'Noto Sans JP'; font-size:.62rem; letter-spacing:.25em; text-transform:uppercase; color:var(--muted); opacity:0; animation:fadeUp .8s 1s forwards; }
+.scroll-hint { position:absolute; bottom:2rem; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:.5rem; color:#444; font-family:'Noto Sans JP'; font-size:.55rem; letter-spacing:.2em; text-transform:uppercase; }
+.scroll-hint::after { content:''; width:1px; height:3rem; background:linear-gradient(to bottom,#444,transparent); animation:scrollLine 1.6s ease-in-out infinite; }
+@keyframes scrollLine { 0%,100%{opacity:.3;} 50%{opacity:1;} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px);} to{opacity:1;transform:translateY(0);} }
+section { padding:5.5rem 1.5rem; }
+.section-header { text-align:center; margin-bottom:3.5rem; }
+.section-eyebrow { font-family:'Noto Sans JP'; font-size:.6rem; letter-spacing:.4em; text-transform:uppercase; color:var(--red); display:block; margin-bottom:.6rem; }
+.section-title { font-family:'Bebas Neue'; font-size:clamp(2.5rem,6vw,5rem); letter-spacing:.06em; color:var(--paper); }
+.section-rule { width:2.5rem; height:2px; background:var(--red); margin:1.2rem auto 0; }
+#citations { background:#0c0c0c; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.citations-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1px; max-width:1400px; margin:0 auto; background:var(--line); }
+.citation-card { background:var(--card); padding:2rem 2rem 1.5rem; position:relative; overflow:hidden; transition:background .2s; }
+.citation-card:hover { background:#131313; }
+.citation-card::before { content:'\201C'; font-family:'Bebas Neue'; font-size:6rem; color:var(--red); opacity:.1; position:absolute; top:-1rem; left:.75rem; line-height:1; pointer-events:none; }
+.citation-text { font-family:'Crimson Pro'; font-style:italic; font-size:1.05rem; line-height:1.7; color:#d0cac0; position:relative; z-index:1; }
+.citation-meta { margin-top:1rem; font-family:'Noto Sans JP'; font-size:.58rem; letter-spacing:.1em; color:#665a4e; text-transform:uppercase; }
+.citation-meta strong { color:var(--red); }
+#membres { background:var(--ink); }
+.membres-controls { max-width:1400px; margin:0 auto 2.5rem; display:flex; flex-direction:column; gap:1rem; align-items:center; }
+.search-wrap { position:relative; width:100%; max-width:420px; }
+.search-input { width:100%; background:#0e0e0e; border:1px solid #2a2a2a; color:var(--paper); font-family:'Crimson Pro'; font-size:1rem; padding:.7rem 1rem .7rem 2.4rem; outline:none; transition:border-color .2s; }
+.search-input:focus { border-color:var(--red); }
+.search-icon { position:absolute; left:.75rem; top:50%; transform:translateY(-50%); color:#555; font-size:.85rem; }
+.membres-filters { display:flex; flex-wrap:wrap; gap:.4rem; justify-content:center; }
+.filter-btn { font-family:'Noto Sans JP'; font-size:.57rem; letter-spacing:.12em; text-transform:uppercase; padding:.4rem .9rem; border:1px solid #2a2a2a; background:transparent; color:#666; cursor:pointer; transition:all .2s; }
+.filter-btn:hover,.filter-btn.active { border-color:var(--red); color:var(--paper); background:rgba(192,57,43,.12); }
+.membres-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1px; max-width:1400px; margin:0 auto; background:var(--line); }
+.membre-card { background:var(--card); position:relative; overflow:hidden; transition:background .25s; }
+.membre-card:hover { background:#141414; }
+.membre-card:hover .m-initial { opacity:.2; transform:scale(1.06); }
+.m-initial { font-family:'Bebas Neue'; font-size:7rem; color:var(--red); opacity:.06; position:absolute; top:-1rem; right:.5rem; line-height:1; transition:all .3s; pointer-events:none; user-select:none; }
+.m-inner { padding:1.75rem; position:relative; z-index:1; }
+.m-rank { font-family:'Noto Sans JP'; font-size:.52rem; letter-spacing:.18em; text-transform:uppercase; color:var(--red); margin-bottom:.4rem; display:block; }
+.m-name { font-family:'Bebas Neue'; font-size:1.75rem; letter-spacing:.04em; color:var(--paper); line-height:1; }
+.m-alias { font-family:'Crimson Pro'; font-style:italic; font-size:.85rem; color:#555; margin-top:.2rem; }
+.m-desc { margin-top:.8rem; font-family:'Crimson Pro'; font-size:.92rem; line-height:1.65; color:#888; }
+.m-manga { margin-top:1rem; display:flex; flex-wrap:wrap; gap:.35rem; }
+.m-manga-tag { font-family:'Noto Sans JP'; font-size:.5rem; letter-spacing:.07em; padding:.2rem .55rem; border:1px solid #252525; color:#555; }
+.m-bday { margin-top:1rem; padding-top:.75rem; border-top:1px solid var(--line); display:flex; align-items:center; gap:.4rem; font-family:'Noto Sans JP'; font-size:.58rem; letter-spacing:.08em; color:#444; text-transform:uppercase; }
+.m-bday-dot { width:4px; height:4px; background:var(--gold); border-radius:50%; flex-shrink:0; }
+.m-extra { display:none; padding:0 1.75rem 1.5rem; position:relative; z-index:1; }
+.m-extra.open { display:block; }
+.m-extra-text { font-family:'Crimson Pro'; font-style:italic; font-size:.88rem; line-height:1.7; color:#666; border-left:2px solid var(--red); padding-left:.9rem; }
+.m-toggle { display:inline-block; margin:0 1.75rem 1.2rem; font-family:'Noto Sans JP'; font-size:.52rem; letter-spacing:.1em; color:#444; text-transform:uppercase; cursor:pointer; transition:color .2s; position:relative; z-index:2; }
+.membre-card:hover .m-toggle { color:#888; }
+#anniversaires { background:#090909; }
+#today-banner { display:none; max-width:700px; margin:0 auto 3rem; padding:1.5rem 2rem; text-align:center; background:linear-gradient(135deg,#1a0000,#2a0400); border:1px solid rgba(192,57,43,.35); }
+#today-banner.visible { display:block; }
+.today-label { font-family:'Noto Sans JP'; font-size:.58rem; letter-spacing:.3em; text-transform:uppercase; color:var(--red); margin-bottom:.5rem; }
+.today-names { font-family:'Bebas Neue'; font-size:2.8rem; letter-spacing:.08em; color:var(--gold); }
+.bday-layout { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1px; background:var(--line); }
+.bday-month { background:var(--card); padding:1.5rem; }
+.month-label { font-family:'Bebas Neue'; font-size:1.25rem; letter-spacing:.1em; color:var(--red); margin-bottom:1rem; padding-bottom:.5rem; border-bottom:1px solid var(--line); }
+.bday-row { display:flex; justify-content:space-between; align-items:baseline; padding:.3rem 0; border-bottom:1px solid #131313; }
+.bday-row:last-child { border-bottom:none; }
+.bday-name { font-family:'Crimson Pro'; font-size:.95rem; color:#bbb; }
+.bday-date { font-family:'Noto Sans JP'; font-size:.58rem; letter-spacing:.08em; color:#444; white-space:nowrap; margin-left:.5rem; }
+.bday-row.is-today .bday-name { color:var(--gold); }
+.bday-row.is-today .bday-date { color:var(--gold); }
+#regles { background:var(--ink); }
+.regles-list { max-width:720px; margin:0 auto; display:flex; flex-direction:column; gap:.5rem; }
+.regle-item { display:flex; gap:1.5rem; align-items:flex-start; padding:1.25rem 1.5rem; border:1px solid var(--line); background:var(--card); transition:border-color .2s; }
+.regle-item:hover { border-color:#333; }
+.regle-num { font-family:'Bebas Neue'; font-size:2.2rem; color:var(--red); opacity:.4; line-height:1; min-width:2.2rem; }
+.regle-text { font-family:'Crimson Pro'; font-style:italic; font-size:1.05rem; line-height:1.65; color:#bbb; padding-top:.3rem; }
+footer { background:#070707; border-top:1px solid var(--line); padding:3rem 2rem; text-align:center; }
+.footer-logo { font-family:'Bebas Neue'; font-size:3.5rem; letter-spacing:.1em; color:var(--red); opacity:.3; }
+.footer-text { font-family:'Noto Sans JP'; font-size:.58rem; letter-spacing:.2em; text-transform:uppercase; color:#2a2a2a; margin-top:.75rem; }
+.no-results { padding:3rem; text-align:center; color:#444; font-family:'Crimson Pro'; font-style:italic; grid-column:1/-1; }
+@media(max-width:640px){ nav{padding:.8rem 1rem;} .nav-links{gap:1rem;} .nav-links a{font-size:.55rem;} }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">OTAKU</div>
+  <ul class="nav-links">
+    <li><a href="#citations">Citations</a></li>
+    <li><a href="#membres">Membres</a></li>
+    <li><a href="#anniversaires">Anniversaires</a></li>
+    <li><a href="#regles">Règles</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-kanji">仲間</div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Le Groupe WhatsApp Légendaire</p>
+    <h1 class="hero-title">OTA<span>KU</span></h1>
+    <p class="hero-sub">Manga · Anime · Films · Musique · Tout et rien. La guilde qui parle de tout avec passion depuis les temps immémoriaux.</p>
+    <div class="hero-rule"></div>
+    <p class="hero-founding">Fondé par Craig Ryan · Makaga Prime · JAIZE D'OR</p>
+  </div>
+  <div class="scroll-hint">Descendre</div>
+</section>
+
+<section id="citations">
+  <div class="section-header">
+    <span class="section-eyebrow">La mémoire collective</span>
+    <h2 class="section-title">Citations Légendaires</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="citations-grid" id="citations-grid"></div>
+</section>
+
+<section id="membres">
+  <div class="section-header">
+    <span class="section-eyebrow">La Guilde — Trombinoscope complet</span>
+    <h2 class="section-title">Les Membres</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="membres-controls">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" id="search" type="text" placeholder="Rechercher un membre…">
+    </div>
+    <div class="membres-filters" id="filters"></div>
+  </div>
+  <div class="membres-grid" id="membres-grid"></div>
+</section>
+
+<section id="anniversaires">
+  <div class="section-header">
+    <span class="section-eyebrow">Calendrier sacré</span>
+    <h2 class="section-title">Anniversaires</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div id="today-banner">
+    <p class="today-label">🎂 Aujourd'hui on célèbre</p>
+    <p class="today-names" id="today-names"></p>
+  </div>
+  <div class="bday-layout" id="bday-layout"></div>
+</section>
+
+<section id="regles">
+  <div class="section-header">
+    <span class="section-eyebrow">Le code de la guilde</span>
+    <h2 class="section-title">Règles & Lore</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="regles-list" id="regles-list"></div>
+</section>
+
+<footer>
+  <div class="footer-logo">OTAKU</div>
+  <p class="footer-text">La Guilde · WhatsApp · Manga · Anime · Films · Musique · 仲間</p>
+</footer>
+
+<script>
+const CITATIONS = [
+  {text:"Celui qui a changé le nom du groupe ton cul",author:"Praxelle",to:"Telmedji",date:"6 décembre 2022"},
+  {text:"Vous êtes passionnés, ça m'a stimulé le clicli.",author:"Stéphanie",to:"le groupe",date:""},
+  {text:"C'est parce que tu es parfois bête grand.",author:"Kevin",to:"Telmedji",date:"16 Février 2023"},
+  {text:"Cp tu es déjà comme Hamtaro",author:"Praxelle",to:"sa Cp",date:"20 Mai 2023"},
+  {text:"Tu es le one piece.",author:"Praxelle",to:"celle qui croyait être le one piece",date:"27/06/2023"},
+  {text:"Aquamarine est du niveau de Ayanokoji et de Yuiichi les gars.",author:"Kevin Gérard THE S Makaga",to:"",date:""},
+  {text:"J'ai beaucoup de respect pour toi et j'ai été patiente mais ça non. Faut plus faire ça.",author:"TRICITY",to:"LYD",date:"23/07/2023"},
+  {text:"Imbécile toi même.",author:"Anaïs",to:"son grand frère",date:"30 Aout 2023"},
+  {text:"Il n'y a pas que la barbe qui a grandit.",author:"Pethuel",to:"Anaïs",date:"01 septembre 2023"},
+  {text:"On va se péder ici.",author:"Makaga",to:"ses frangins",date:"01 septembre 2023"},
+  {text:"Tes yeux me rappellent Jésus.",author:"Roys",to:"Paule",date:"01 septembre 2023"},
+  {text:"Ton kwayce Yaya.",author:"Anaïs",to:"Telmedji",date:"12 Septembre 2023 · 22h30"},
+  {text:"Tout ça c'est le chômage, chômage a ndaghle mina.",author:"Roys",to:"Praxelle",date:""},
+  {text:"Non mon cœur.",author:"Stéphanie",to:"Anthony",date:"11 Octobre 2023 — Lendemain de l'anniversaire de Naruto Uzumaki"},
+  {text:"Quelqu'un qui se bat pour qu'on l'accepte comme étant l'original tu vois que lui même doute de lui. Moi j'ai plus important à faire et rien à prouver 🥱",author:"JAIZE GOAT LE CORPS DU DÉSIR",to:"",date:"26 octobre 2023 · 13h19"},
+  {text:"J'aimerai être assise pour éviter à être debout.",author:"Negari Tricity",to:"",date:"Lundi 20 novembre 2023"},
+  {text:"Insulte Makaga, n'insulte pas mon manga.",author:"Lucas",to:"",date:""},
+  {text:"Le fameux Happy New Hair.",author:"Hugo le raciste",to:"",date:"lundi 15 janvier 2024"},
+  {text:"KATASANDÉ",author:"Le Groupe",to:"",date:""},
+  {text:"Tu te rends bête toi-même seul.",author:"Anaïs",to:"Medji",date:""},
+  {text:"Lilililiiiii alématéboukatii filimatchoukétchoukétour",author:"Le Groupe",to:"",date:""},
+];
+
+const MEMBRES = [
+  {name:"Craig Ryan",alias:"Le Fondateur",rank:"Fondateur du Groupe",group:"Fondateur",desc:"Milliardaire suisse, mangaka, philanthrope, acteur, footballeur à ses heures perdues, recordman des quiz de cette guilde, il a tout accompli. C'est lui qui a posé la première pierre de cette guilde légendaire.",extra:"aka le fondateur · le 21 juin · homme aux multiples casquettes, figure tutélaire autour de laquelle tout gravite dans le groupe.",manga:["One Piece — Roger","HxH — Ging Freecss","Vinland Saga"],bday:"21 juin",bdayNum:{m:5,d:21}},
+  {name:"Dr Leyna-Chloé",alias:"La Mère du Peuple · Monarque",rank:"Monarque",group:"Monarques",desc:"La Grande Dr Leyna-Chloé, Monarque, elle nous guidera tous à la Christmas Bowl. Grande femme intelligente et chargée en bas, douce, sérieuse et dévouée, aînée d'une multitude, dotée d'un charisme digne d'une reine.",extra:"Présence royale et rassurante, pilier de la guilde. Anniversaire le 22 octobre.",manga:["Kaguya-sama","Nana","Fruits Basket — Tohru"],bday:"22 octobre",bdayNum:{m:9,d:22}},
+  {name:"Serge « Le Don »",alias:"Hokage de l'ombre · Ex Monarque",rank:"Ex Monarque (Hokage de l'ombre)",group:"Monarques",desc:"Vagabond, héros du Méta dans son esprit, l'un des premiers monarques de la première ère d'Otaku. Toujours dévoué à la gente féminine — surtout les 2006 et Traicy sa petite sœur fav. Après tout, s'il ne le fait pas, qui le fera ?",extra:"Figure historique de la première ère Otaku. Son influence perdure dans l'ombre. Anniversaire le 12 mars.",manga:["Naruto — Kakashi","Vagabond — Musashi","Berserk — Griffith"],bday:"12 mars",bdayNum:{m:2,d:12}},
+  {name:"Roys",alias:"LE SAGE DE LA CUISSE FANG · MVP",rank:"Monarque",group:"Monarques",desc:"Ballon d'Or 2006 et 2026, actuel MVP DU GROUPE OTAKU, LE SAGE DE LA CUISSE FANG. Éternellement âgé de quinze ans depuis 2021, un homme intègre à la plume de maître, une figure légendaire dans l'histoire de cette Guilde.",extra:"«Tes yeux me rappellent Jésus» — Roys à Paule. À ses heures perdues, il veille sur Traicy comme un gardien éternel.",manga:["One Piece — Shanks","Slam Dunk","Kuroko no Basket — Aomine"],bday:"29 janvier",bdayNum:{m:0,d:29}},
+  {name:"Jaïze Ben",alias:"JAIZE D'OR · LE CORPS DU DÉSIR",rank:"JAIZE D'OR",group:"Monarques",desc:"La forme de vie ultime, l'inéluctable, l'inamovible, le sucre et le sel, le jour et la nuit. Depuis trois ans, Dakar pleure cet homme. LO MOOOONSTRE Ben aka JAIZEUH BEN.",extra:"«Quelqu'un qui se bat pour qu'on l'accepte comme étant l'original tu vois que lui même doute de lui. Moi j'ai plus important à faire et rien à prouver 🥱» — 26 octobre 2023 · 13h19.",manga:["One Piece — Luffy","JJK — Gojo Satoru","Dragon Ball — Gogeta"],bday:"1er août",bdayNum:{m:7,d:1}},
+  {name:"Gabriel « Gabibou »",alias:"Gabibou le Vide Atah",rank:"Monarque",group:"Monarques",desc:"Monsieur Trois Puces, l'ange Gabriel lui-même, Gabibou le Vide Atah, la manigance. Homme fort et discret, monarque depuis les temps immémoriaux.",extra:"Sa discrétion est une arme. Il voit tout, dit peu. Anniversaire le 4 juin.",manga:["HxH — Killua","Mob Psycho 100","Mushishi — Ginko"],bday:"4 juin",bdayNum:{m:5,d:4}},
+  {name:"Anthony",alias:"Copycut · Playboy malgré lui",rank:"Monarque",group:"Monarques",desc:"Le monstre Anthony à la coiffure sobre, dans sa jeunesse surnommé « Copycut », l'homme le plus rapide de l'Ouest, grand neuf à l'image de Joselu, champion universitaire, playboy malgré lui.",extra:"«Non mon cœur.» — Stéphanie à Anthony, même pas 30 minutes après son arrivée dans le groupe. Le 11 Octobre 2023 — Lendemain de l'anniversaire de Naruto Uzumaki.",manga:["Haikyuu — Hinata","Eyeshield 21 — Sena","Blue Lock — Isagi"],bday:"29 mai",bdayNum:{m:4,d:29}},
+  {name:"Mike",alias:"Ultimo Diez",rank:"Monarque",group:"Monarques",desc:"All Mike, Ultimo Diez, plus grand numéro 10 de l'histoire du BFC. Il possède des parts dans TikTok, admire son t-shirt. Élu surcoté de l'année 2025, sûrement à cause de TikTok.",extra:"Numéro 10 mythique. L'élégance au service du collectif. Anniversaire le 27 mars.",manga:["Captain Tsubasa — Tsubasa","Blue Lock","Ao Ashi — Ashito"],bday:"27 mars",bdayNum:{m:2,d:27}},
+  {name:"Maxime « MX Geek »",alias:"Le Scientifique",rank:"Monarque",group:"Monarques",desc:"Le Scientifique, ancienne légende du rap avec sa punchline «Le katana, c'est mon arme, nigga», vit désormais une existence paisible tel le roi Boji. Mais gare à lui : le Cristiano-Grappling surgit s'il y a heja.",extra:"Intelligence redoutable derrière un calme apparent. Anniversaire le 2 décembre.",manga:["Dr Stone — Senku","One Piece — Boji","Fullmetal Alchemist — Edward"],bday:"2 décembre",bdayNum:{m:11,d:2}},
+  {name:"Hugo",alias:"HUGOAT · Hugo le raciste",rank:"Monarque",group:"Monarques",desc:"Le bachelor, le bonbon de ces dames, HUGOAT, disponible uniquement le jeudi (et popoh). Mais dernièrement il est de plus en plus actif… sah les BG.",extra:"«Le fameux Happy New Hair» — Hugo le raciste, lundi 15 janvier 2024. Anniversaire le 30 septembre.",manga:["Ouran Host Club — Tamaki","Gekkan Shoujo Nozaki-kun","Shokugeki no Soma"],bday:"30 septembre",bdayNum:{m:8,d:30}},
+  {name:"Kévin",alias:"Makaga Prime · Makaga Goumin",rank:"Monarque et ancienne réf",group:"Monarques",desc:"L'homme aux mille et une références, « Makaga Goumin, Makaga Prime », statisticien à Lindsey, parle couramment japonais avec ses amis, véhiculé à temps plein. Feyman du groupe depuis 2021, le seul à avoir eu ce trophée.",extra:"«C'est parce que tu es parfois bête grand.» — Kevin à Telmedji. «Aquamarine est du niveau de Ayanokoji et de Yuiichi les gars.» Anniversaire le 7 mars.",manga:["Classroom of the Elite — Ayanokoji","Kaguya-sama","Oregairu — Hachiman"],bday:"7 mars",bdayNum:{m:2,d:7}},
+  {name:"Gomes Jonathan",alias:"Origuinowe Tambani Gomes",rank:"Monarque",group:"Monarques",desc:"Origuinowe Tambani Gomes lui-même, père de famille, fervent admirateur de Nekfeu, partageant la même date de naissance, homme profondément ancré dans sa culture, véritable pilier d'authenticité.",extra:"Partage son anniversaire avec Nekfeu — le destin ne ment jamais. Anniversaire le 3 avril.",manga:["Vagabond — Musashi","Berserk — Guts","Samurai Champloo"],bday:"3 avril",bdayNum:{m:3,d:3}},
+  {name:"Eric « The SVAGE »",alias:"L'Artiste · L'Ingénieur du son",rank:"Monarque",group:"Monarques",desc:"Artiste, ingénieur du son et photographe, ce géant locksé de deux mètres s'impose comme une figure majeure de l'industrie audiovisuelle. Un homme qui a dédié sa vie à polir son sabre et maîtriser son art.",extra:"THE SVAGE — un nom qui en dit long. Anniversaire le 24 novembre.",manga:["Berserk — Guts","Vinland Saga — Askeladd","Beck — Manga musical"],bday:"24 novembre",bdayNum:{m:10,d:24}},
+  {name:"BVSH",alias:"Le Bachester United · Digne héritier d'All Might",rank:"Membre de L'Ordre Céleste et Monarque",group:"Ordre Céleste",desc:"Le Bachester United, homme de l'année, maître de la chronique du Bash où il évoque régulièrement les sorties mangas, virtuose des recommandations en tous domaines — musique, animes et bien plus. Rappeur et poète, streameur d'exception, digne héritier d'All Might.",extra:"Marie-Esther est sa disciple. L'un des vrais gardiens de la culture manga du groupe. Anniversaire le 18 juillet.",manga:["MHA — All Might","Chainsaw Man — Denji","Jujutsu Kaisen — Gojo"],bday:"18 juillet",bdayNum:{m:6,d:18}},
+  {name:"OXANCE",alias:"The Ox · Le Zoro du groupe",rank:"Monarque Céleste",group:"Ordre Céleste",desc:"The Ox, bras droit vaillant et combattant, allié digne de Roronoa Zoro, toujours fiable quel que soit le plan. Doubleur et cascadeur de Damson Idris, veille avec soin à l'intégration des nouveaux et nouvelles.",extra:"Zoro du groupe — loyal, tranchant, indispensable. Anniversaire le 10 novembre.",manga:["One Piece — Roronoa Zoro","Baki — Baki","Kengan Ashura — Ohma"],bday:"10 novembre",bdayNum:{m:10,d:10}},
+  {name:"Ben Uchiwa",alias:"Grand Po… · Le faux Ben",rank:"Membre de L'Ordre Céleste et Monarque",group:"Ordre Céleste",desc:"L'un des doyens de la guilde, surnommé Grand Po…, disciple d'Akira Toriyama, également connu comme le faux Ben car nul n'égale le Jaize. Érudit, guide précieux pour la jeunesse de ce groupe.",extra:"«Ben Uchiwa» — un nom qui porte l'héritage de deux légendes. Anniversaire le 12 juin.",manga:["Dragon Ball Z — Toriyama","Naruto — Itachi Uchiha","One Piece"],bday:"12 juin",bdayNum:{m:5,d:12}},
+  {name:"Adnan",alias:"L'Influenceur LinkedIn",rank:"Membre de L'Ordre Céleste",group:"Ordre Céleste",desc:"Grand rappeur dans sa jeunesse, il a choisi de devenir un éminent influenceur LinkedIn, mêlant passion et business avec maestria. Ancien de la communauté, il incarne la force tranquille.",extra:"Du rap au business — une reconversion digne d'un arc de redemption manga. Anniversaire le 15 avril.",manga:["Bakuman — Mangaka","Great Pretender","Mashle"],bday:"15 avril",bdayNum:{m:3,d:15}},
+  {name:"Remy",alias:"Le Mougounho · MVP 2024 → Antagoniste 2025",rank:"Membre de L'Ordre Céleste",group:"Ordre Céleste",desc:"Le Mougounho, mélomane, MVP des Otaku Awards 2024 et ANTAGONISTE 2025. A gravé son nom dans l'histoire du groupe par ses citations et ses notes vocales. Il enchaîne les allers-retours, à vous d'imaginer pourquoi…",extra:"MVP 2024 → Antagoniste 2025 — un arc de personnage que même Kishimoto n'aurait pas osé écrire. Anniversaire le 17 avril.",manga:["Death Note — Light Yagami","Code Geass — Lelouch","Naruto — Sasuke arc"],bday:"17 avril",bdayNum:{m:3,d:17}},
+  {name:"Lucas",alias:"Petit frère du légendaire Copy Cut",rank:"Membre de L'Ordre Céleste et Monarque",group:"Ordre Céleste",desc:"Petit frère du légendaire Copy Cut, il a marqué ce groupe à travers les années, expert en shôjo et en romance. L'un des rares membres toujours dévoué aux mangas.",extra:"«Insulte Makaga, n'insulte pas mon manga.» — Lucas. L'honneur du manga avant tout. Anniversaire le 4 janvier.",manga:["Ao Haru Ride","Fruits Basket","Horimiya — Miyamura"],bday:"4 janvier",bdayNum:{m:0,d:4}},
+  {name:"Dorian XYZ",alias:"L'Avis Controversé",rank:"Membre de L'Ordre Céleste",group:"Ordre Céleste",desc:"Grand passionné de jeux vidéo, il anime les débats dans le groupe malgré des avis parfois controversés. Face à l'adversité et au nombre d'ennemis, il tient bon, personnage singulier, sacré Dorian.",extra:"Grand amour de Paule Ackerman — une romance digne d'un shoujo épique. Anniversaire le 27 juillet.",manga:["SAO — Kirito","Tokyo Ghoul — Kaneki","Re:Zero — Subaru"],bday:"27 juillet",bdayNum:{m:6,d:27}},
+  {name:"Bruni Warner",alias:"The Beard · Auteur de PAYBACK",rank:"Ancien Monarque",group:"Monarques",desc:"Anciennement surnommé The Beard, l'un des plus anciens de la guilde. Élu départ de l'année 2025, il a signé un comeback digne de Luxus dans Fairy Tail. Poète et scénariste de son manga PAYBACK — allez jeter un œil.",extra:"«Il peut paraître à part, parfois incompris, mais au fond c'est un homme au grand cœur, sensible dans une société qui ne l'est pas toujours.» Anniversaire le 1er mai.",manga:["Fairy Tail — Laxus","Berserk — Griffith","One Piece — Nico Robin"],bday:"1er mai",bdayNum:{m:4,d:1}},
+  {name:"Gleyn",alias:"Lord Pathso · Le Chien du Firmament",rank:"Membre de L'Ordre Céleste",group:"Ordre Céleste",desc:"Le Chien du Firmament, Lord Pathso, homme au grand cœur toujours rayonnant, parfois fou mais toujours noble. La passion de Pokémon et de Taylor Swift coule dans ses veines de canidé.",extra:"Pokémon + Taylor Swift — une combinaison que personne n'avait vu venir. Anniversaire le 16 mai.",manga:["Pokémon Adventures","Fullmetal Alchemist — Alphonse","Trigun — Vash"],bday:"16 mai",bdayNum:{m:4,d:16}},
+  {name:"Vaneck",alias:"L'Homme de Culture",rank:"Membre de L'Ordre Céleste",group:"Ordre Céleste",desc:"Culture Bantu, basketteur, psychologue et même sexologue, culturiste et grand sportif, homme de culture, il manie toutes formes d'art du bout des doigts… mais ne vous méprenez pas, on vous connaît !",extra:"Polyvalence légendaire — basketteur, psy, sexologue. L'homme aux cent compétences. Anniversaire le 27 juin.",manga:["Slam Dunk — Rukawa","HxH — Netero","Kingdom — Shin"],bday:"27 juin",bdayNum:{m:5,d:27}},
+  {name:"Saske Kun",alias:"Divine · Philippe · FEMME DE L'ANNÉE 2025",rank:"La New G dorée — FEMME DE L'ANNÉE 2025",group:"New G",desc:"Divine, alias Philippe, l'idole des femmes, celle qui a redonné un souffle de vie à cette guilde essoufflée. Ex-épouse de Telmedji, elle s'est intégrée avec aisance, accueillant une quinzaine de femmes dans son foyer. Passionnée de films d'horreur.",extra:"FEMME DE L'ANNÉE 2025. A ramené de la vie là où il n'y en avait plus. Anniversaire le 18 février.",manga:["Naruto — Sasuke","Another — Kouichi","Junji Ito Collection"],bday:"18 février",bdayNum:{m:1,d:18}},
+  {name:"Abigaëlle",alias:"Fan de Seinen · Évitez au réveil",rank:"La New G dorée",group:"New G",desc:"Elle maîtrise l'art de la moquerie et de l'injure facile, surtout envers les Noirs (Serge), mais toujours en famille. Fan de seinen, de gore et bien plus, une femme singulière et particulièrement folle, comme elle le clame si bien.",extra:"Petit conseil d'ami : évitez-la au réveil quand la faim la tenaille. Anniversaire le 16 mars.",manga:["Berserk — Casca","Shingeki no Kyojin — Mikasa","Chainsaw Man — Makima"],bday:"16 mars",bdayNum:{m:2,d:16}},
+  {name:"Graziella",alias:"Cooking Grazyyyy · Femme de l'année 2024",rank:"La New G dorée",group:"New G",desc:"Femme de l'année 2024, incarnation de la maïeutique, toujours radieuse et dévouée à la passion des mangas, cinéphile perfectionniste à plein temps. Ses avis, toujours tranchants et justes, illuminent d'une rare élégance.",extra:"Désormais c'est Cooking Grazyyyy — du cinéma aux fourneaux, l'excellence ne s'arrête jamais. Anniversaire le 8 janvier.",manga:["Shokugeki no Soma — Yukihira","Kimi no Na wa","Your Lie in April — Kousei"],bday:"8 janvier",bdayNum:{m:0,d:8}},
+  {name:"Godwin (Balara)",alias:"BG No Face · SOUS-COTÉ DE L'ANNÉE 2025",rank:"La New G dorée",group:"New G",desc:"BG No Face, nonchalant, flemmard, 1m95 — je parie qu'il a déjà la flemme rien qu'en lisant ça. Mais bon, c'est le bon petit. Sa marque de fabrique ? Dire que tout est surcoté.",extra:"SOUS-COTÉ DE L'ANNÉE 2025… bah mince alors. Anniversaire le 15 mars.",manga:["One Punch Man — Saitama","Mob Psycho 100 — Shigeo","Saiki K. — Saiki"],bday:"15 mars",bdayNum:{m:2,d:15}},
+  {name:"Séréna (Sun Set)",alias:"ANIMATRICE DE L'ANNÉE 2025",rank:"La New G dorée",group:"New G",desc:"Dernière organisatrice de quiz dans ce groupe ET ÉLUE ANIMATRICE DE L'ANNÉE 2025. Très méthodique, dotée d'un puissant esprit de leadership et d'une imprévisibilité captivante. Désormais plus discrète, guerrière à l'image de Mereoleona.",extra:"Ses délires singuliers s'entrelacent avec sa passion pour la lecture. Anniversaire le 6 janvier.",manga:["Black Clover — Mereoleona","Akatsuki no Yona","FMA — Olivier Armstrong"],bday:"6 janvier",bdayNum:{m:0,d:6}},
+  {name:"Fenela",alias:"Tournesol de cœur · So British",rank:"La New G dorée",group:"New G",desc:"Congratulations, you are Bellingham, clamait-elle jadis avec un accent so British. Tournesol de cœur, toujours souriante et bienveillante, mais attention : elle pourrait te briser le bras, musclée comme elle est…",extra:"Luminosité naturelle qui illumine le groupe. Anniversaire le 30 octobre.",manga:["Fairy Tail — Erza","Akame ga Kill — Leone","My Hero Academia — Uraraka"],bday:"30 octobre",bdayNum:{m:9,d:30}},
+  {name:"Philippe",alias:"Le chouchou des nanas du meta",rank:"La New G dorée",group:"New G",desc:"Le chouchou des nanas du meta, toujours disponible pour les faux wé, mais c'est un mec bien, promis.",extra:"Les faux wé sont son terrain de jeu naturel. Anniversaire le 4 janvier.",manga:["Ouran Host Club — Tamaki","Nisekoi — Raku","Gekkan Shoujo"],bday:"4 janvier",bdayNum:{m:0,d:4}},
+  {name:"Sylver ED",alias:"L'Étalon des jeunes filles",rank:"La New G dorée",group:"New G",desc:"L'Étalon des jeunes filles, tireur d'élite sur Call of Duty, seul homme à enchaîner mille pompes au matin, sportif accompli sous tous les angles, un gars résolument chill.",extra:"1000 pompes le matin — une discipline qui ferait honte à Rock Lee. Anniversaire le 22 août.",manga:["Baki — Baki Hanma","Naruto — Rock Lee","My Hero Academia — Mirko"],bday:"22 août",bdayNum:{m:7,d:22}},
+  {name:"NEVERHOOD",alias:"Casper · Le fantôme qui progresse",rank:"La New G dorée",group:"New G",desc:"Plus grand fantôme de l'histoire de la guilde, mais en 2025, il a fait des efforts. Félicitations, Casper !",extra:"Rareté de ses apparitions = prestige maximal. Anniversaire le 24 mars.",manga:["HxH — Kurapika","Demon Slayer — Yoriichi","Vinland Saga — Askeladd"],bday:"24 mars",bdayNum:{m:2,d:24}},
+  {name:"Clay",alias:"Voleuse fantôme · Genshin enjoyer",rank:"La New G dorée mais fantôme",group:"New G",desc:"Grande jeune femme, tireuse d'élite sur Call of Duty, passionnée de Genshin Impact et bien plus, très appréciée des deux genres. Actuellement en cavale, telle une voleuse fantôme, elle s'exprime avec une audace masculine.",extra:"Genshin Impact + CoD = un combo de guerrière de haut niveau. Anniversaire le 11 février.",manga:["Genshin Impact (manga)","Sword Art Online — Asuna","Girls' Last Tour"],bday:"11 février",bdayNum:{m:1,d:11}},
+  {name:"Junior MG",alias:"L'Orateur · Égérie du Guinzshow",rank:"Les Futurs Espoirs",group:"Futurs Espoirs",desc:"L'Orateur, l'éloquence incarnée, manie la langue française avec aisance. Mannequin à temps plein et égérie du Guinzshow, cet homme charismatique transforme votre vision de la vie par sa culture et son pragmatisme. Tel est son nindo.",extra:"Son nindo — terme shinobi — dit tout sur sa philosophie de vie. Anniversaire le 9 mai.",manga:["Naruto — Itachi Uchiha","Noblesse — Cadis","Tokyo Revengers — Mikey"],bday:"9 mai",bdayNum:{m:4,d:9}},
+  {name:"Thomas",alias:"Le Thomas Sankouran (sans courant)",rank:"Les Futurs Espoirs",group:"Futurs Espoirs",desc:"Influenceur certifié sur Facebook (pendant un mois), agent secret de la SEEG, le Thomas Sankouran (oui, sans courant). Homme au grand cœur et romantique (tema les fleurs), véritable nounours du haut de son mètre 90. Aka le call center.",extra:"Agent secret de la SEEG — une couverture parfaite pour un géant romantique. Anniversaire le 20 juin.",manga:["Ore Monogatari — Takeo","Clannad — Tomoya","Toradora — Ryuuji"],bday:"20 juin",bdayNum:{m:5,d:20}},
+  {name:"Jeanice",alias:"La Dre Ameku",rank:"Les Futurs Espoirs",group:"Futurs Espoirs",desc:"La Dre Ameku, dit-on, aurait même soigné Poutine au début des années 2000, qui sait ? Femme d'une grande sagesse, respectable, portée par de nobles valeurs, une pépite discrète, rayonnant dans l'ombre.",extra:"Discrétion et sagesse — les qualités des véritables légendes. Anniversaire le 13 avril.",manga:["Black Jack — Black Jack","Cells at Work — Platelet","Mushishi — Ginko"],bday:"13 avril",bdayNum:{m:3,d:13}},
+  {name:"Grace",alias:"Pikachu · Sasori des Sables Rouges",rank:"Les Futurs Espoirs",group:"Futurs Espoirs",desc:"Insaisissable, son arrivée comme son départ restent un mystère. Toujours en mouvement, telle Sasori des Sables Rouges. Surnommé aussi Pikachu, son charme électrique a su faire parler de lui.",extra:"Pikachu + Sasori — douceur électrique cachant une prise venimeuse. Anniversaire le 16 novembre.",manga:["Naruto — Sasori","Pokémon Adventures","MHA — Kaminari Denki"],bday:"16 novembre",bdayNum:{m:10,d:16}},
+  {name:"Floriane Nao",alias:"La Richissime · Curator Discord",rank:"Les Futurs Espoirs",group:"Futurs Espoirs",desc:"La richissime, joviale, rayonnante de sourires, toujours empreinte de bienveillance et de bonne humeur. Petit rayon de soleil, elle observe le groupe d'un coin de l'œil, espiègle. AVEC LES MEILLEURS FILMS SUR DISCORD, ATAH.",extra:"Meilleure sélection films Discord du groupe — une curator de talent absolu. Anniversaire le 9 janvier.",manga:["Shigatsu wa Kimi no Uso","Clannad — Nagisa","Nagi no Asukara"],bday:"9 janvier",bdayNum:{m:0,d:9}},
+  {name:"Traicy",alias:"MEILLEURE RECRUE 2025 · Protégée de Roys",rank:"Les Futurs Espoirs",group:"Futurs Espoirs",desc:"Petite par la taille, immense par l'esprit et le cœur, rayonnante de gentillesse, adorable étoile de 2006 (chose rare). Elle n'importune personne mais dissimule un petit cœur… héhé. Prends garde : si tu la provoques, Roys surgit à tes pieds !",extra:"MEILLEURE RECRUE DE L'ANNÉE 2025. Sous la protection éternelle de Roys. Anniversaire le 30 avril.",manga:["Cardcaptor Sakura","Kimi ni Todoke — Sawako","Sailor Moon"],bday:"30 avril",bdayNum:{m:3,d:30}},
+  {name:"Herta",alias:"Le Miel du Ox",rank:"Les Futurs Espoirs (fantôme)",group:"Futurs Espoirs",desc:"Le Miel du Ox, elle réagit toujours aux messages mais interagit si peu. Peut-être une agente secrète, qui sait ? En tout cas, elle est unique.",extra:"Réagit en silence, observe tout — la stratégie du fantôme bienveillant. Anniversaire le 6 mars.",manga:["Spy x Family — Yor","Akatsuki no Yona — Yona","Demon Slayer — Shinobu"],bday:"6 mars",bdayNum:{m:2,d:6}},
+  {name:"Christoff",alias:"Nicky Larson d'OKONDJA",rank:"LES VIEUX BRISCARDS",group:"Vieux Briscards",desc:"Le playboy, Nicky Larson d'OKONDJA, homme cultivé, riche et brillant, archétype du séducteur du XXIe siècle. Mais, au fond, un mec bien, tout de même.",extra:"Nicky Larson — City Hunter — la référence qui colle parfaitement. Anniversaire le 20 octobre.",manga:["City Hunter — Ryo Saeba","Great Teacher Onizuka","Lupin III"],bday:"20 octobre",bdayNum:{m:9,d:20}},
+  {name:"Tina",alias:"La Discrète",rank:"Les Futurs Espoirs",group:"Futurs Espoirs",desc:"La très discrète, parle peu mais avec justesse, inoffensive comme une brise, du moins je crois. Une jolie jeune femme nimbée de mystère.",extra:"Le mystère comme identité — plus rare que l'éloquence. Anniversaire le 18 février.",manga:["Violet Evergarden","5 Toubun — Miku Nakano","A Silent Voice — Shouko"],bday:"18 février",bdayNum:{m:1,d:18}},
+  {name:"Kadi",alias:"Skadi · La Tchadienne",rank:"Les Futurs Espoirs",group:"Futurs Espoirs",desc:"Skadi, la princesse Athéna en personne, toujours entourée de ses fidèles chevaliers, aimée de tous, une véritable princesse en somme. Aussi surnommée la tchadienne hehe.",extra:"Skadi (nordique) + princesse Athéna (Saint Seiya) pour une tchadienne. La mythologie s'emballe. Anniversaire le 24 août.",manga:["Saint Seiya — Athena","Akatsuki no Yona","Magi — Morgiana"],bday:"24 août",bdayNum:{m:7,d:24}},
+  {name:"Prunelle Come",alias:"Titania",rank:"Les Futurs Espoirs",group:"Futurs Espoirs",desc:"Titania, prunelle de nos yeux, à la voix empreinte d'autorité. Elle peut paraître froide et stricte, mais elle est profondément attachée et protectrice. Femme au grand cœur, elle illumine toujours les Discord de sa présence.",extra:"Titania — la reine des fées dans Fairy Tail — un nom royal mérité. Anniversaire le 1er novembre.",manga:["Fairy Tail — Erza Scarlet Titania","Akame ga Kill — Esdeath","Re:Zero — Beatrice"],bday:"1er novembre",bdayNum:{m:10,d:1}},
+  {name:"Daoud",alias:"Guerro",rank:"Les Futurs Espoirs",group:"Futurs Espoirs",desc:"Frère de Prunelle, anniversaire le 1er janvier, célébré le 10 janvier sans trop savoir pourquoi. Se fait appeler Guerro maintenant. Amateur de rap style plug, casquette sur la tête, simple, posé, avec une détermination qui rappelle Eren Yeager.",extra:"Anniversaire le 1er janvier — fêté le 10 janvier, ça n'arrive qu'aux légendes.",manga:["Shingeki no Kyojin — Eren Yeager","Tokyo Revengers — Mikey","Demon Slayer — Tanjiro"],bday:"1er janvier",bdayNum:{m:0,d:1}},
+  {name:"Emmanuel Lony",alias:"Entre Natsu et Dante",rank:"Les Futurs Espoirs",group:"Futurs Espoirs",desc:"Lony Emmanuel, ambiverti et chill au max, aime juste profiter de la vie. Passionné de sport sous toutes ses formes — collectif comme combat — de musique et d'animés. Son cœur balance surtout entre Natsu (Fairy Tail) et Dante (Devil May Cry).",extra:"Natsu (Fairy Tail) + Dante (Devil May Cry) — l'homme de feu et de style. Né le 15 janvier 2003.",manga:["Fairy Tail — Natsu Dragneel","One Piece — Sanji","Naruto — Shikamaru"],bday:"15 janvier",bdayNum:{m:0,d:15}},
+  {name:"Éméraude Norina",alias:"Nono",rank:"Les Futurs Espoirs",group:"Futurs Espoirs",desc:"Nono, une femme unique à la douceur remarquable, pleine de bonnes intentions et de dévotion. Toujours partante pour un moment de discussion, une véritable pierre précieuse, tout comme son prénom.",extra:"Émeraude — pierre précieuse — un prénom programme. Anniversaire le 13 novembre.",manga:["Violet Evergarden","March Comes in Like a Lion","A Silent Voice"],bday:"13 novembre",bdayNum:{m:10,d:13}},
+  {name:"Lune",alias:"La Lune de la guilde",rank:"Les Futurs Espoirs",group:"Futurs Espoirs",desc:"La Lune de cette guilde, une jeune femme pleine de malice et de curiosité. Passionnée de mangas et toujours prête à partager un sourire, elle brille par sa douceur et son charme unique.",extra:"La lune éclaire même dans l'obscurité — discrétion lumineuse. Anniversaire le 31 mai.",manga:["Sailor Moon — Usagi","Tsuki ga Kirei — Kotaro","Fruits Basket — Tohru"],bday:"31 mai",bdayNum:{m:4,d:31}},
+  {name:"Jeremih Noah",alias:"Le Lianeux",rank:"Les Futurs Espoirs",group:"Futurs Espoirs",desc:"Le lianeux, 22 cm, locksé, ténébreux, sportif, mamamiiii les mots me manquent. Un vieil ami et allié du Don, va savoir dans quoi ils sont mêlés, sans commentaire.",extra:"22 cm de mystère. Un allié du Don — le lore s'écrit tout seul. Anniversaire le 22 novembre.",manga:["Baki — Jack Hanma","Kengan Ashura — Ohma","One Piece — Brook"],bday:"22 novembre",bdayNum:{m:10,d:22}},
+  {name:"Suliane",alias:"La Polyandre · Allumeuse de flammes",rank:"Les Futurs Espoirs",group:"Futurs Espoirs",desc:"La très vive Suliane, grande moqueuse et fine observatrice, toujours prête à allumer les flammes avec humour. Elle cultive un esprit audacieux. L'une des rares polyandres de cette guilde avec Saske, plus on est fous plus on rit.",extra:"Les flammes allumées par Suliane sont difficiles à éteindre. Anniversaire le 10 mars.",manga:["KonoSuba — Megumin","Kill la Kill — Ryuko","Gurren Lagann — Yoko"],bday:"10 mars",bdayNum:{m:2,d:10}},
+  {name:"Lucia",alias:"Soleil de juillet",rank:"Les Futurs Espoirs",group:"Futurs Espoirs",desc:"Lucia, rayonnante comme un soleil de juillet, apporte sa passion et sa bonne humeur à chaque moment. Fan d'animés et toujours curieuse, elle partage avec douceur ce qui la fait vibrer. Derrière son côté mystérieux se cache une fille pleine de chaleur.",extra:"Un mystère solaire — impossible à ignorer. Anniversaire le 25 juillet.",manga:["Jujutsu Kaisen — Nobara","Demon Slayer — Nezuko","One Piece — Nami"],bday:"25 juillet",bdayNum:{m:6,d:25}},
+  {name:"Annaëlle",alias:"Mikasa tranquille",rank:"Fantôme",group:"Fantômes",desc:"Très discrète dans le groupe, ses véritables talents demeurent un mystère. À l'image de Mikasa, elle est calme, déterminée, portée par une force silencieuse et puissante.",extra:"La discrétion n'est pas de la faiblesse — Mikasa l'a prouvé. Anniversaire le 16 juillet.",manga:["Shingeki no Kyojin — Mikasa","Demon Slayer — Mitsuri","HxH — Machi"],bday:"16 juillet",bdayNum:{m:6,d:16}},
+  {name:"Loreena Maëlice",alias:"La Nouvelle venue",rank:"New G",group:"New G",desc:"Loreena Maëlice, nouvelle venue au sein du cercle otaku, femme aux multiples facettes, brave et intelligente. Ouverte d'esprit, drôle et passionnée, elle apporte une énergie sincère. Son front généreux fait partie de son charme.",extra:"Un front généreux — une fenêtre sur un esprit plus grand encore. Anniversaire le 11 juillet.",manga:["Black Clover — Noelle","MHA — Ochako","Bleach — Rangiku"],bday:"11 juillet",bdayNum:{m:6,d:11}},
+  {name:"Emmanuel Melrick",alias:"Cell face à Gohan",rank:"Revenant",group:"Fantômes",desc:"Fantôme revenu d'entre les morts, tel Cell face à Gohan (oui, il a choisi Gohan). Aux dernières nouvelles, il est très chill et apparemment coqueluche des jeunes femmes. Il faut dire qu'il est costumé… ceci explique cela.",extra:"Cell qui choisit Gohan — un comeback en grande forme. Anniversaire le 23 mai.",manga:["Dragon Ball Z — Cell vs Gohan","One Piece","Demon Slayer — Tanjiro"],bday:"23 mai",bdayNum:{m:4,d:23}},
+  {name:"Paule Ackerman",alias:"Rengoku Kyojuro Ackerman",rank:"Fantôme",group:"Fantômes",desc:"Rengoku Kyojuro Ackerman, figure emblématique des grands jeux inter-otaku, médecin et grand amour de Dorian (quel amour légendaire !). Désormais, elle se fait plus rare, apparaissant çà et là, mais toujours fidèle à la famille.",extra:"Rengoku + Ackerman — deux légendes fusionnées en une seule personne. Anniversaire le 23 mars.",manga:["Demon Slayer — Rengoku Kyojuro","Shingeki no Kyojin — Ackerman","Black Clover"],bday:"23 mars",bdayNum:{m:2,d:23}},
+  {name:"Marie Esther",alias:"Disciple du BVSH",rank:"Sous-cotée de l'année 2025",group:"Futurs Espoirs",desc:"Disciple du BVSH, à la voix douce, timide et d'une finesse presque aiguë, elle apparaît par éclipses avec une imprévisibilité déconcertante. Toujours disponible pour les chills de la SABA.",extra:"Sous-cotée 2025 — une distinction qui prédit une ascension imminente. Anniversaire le 29 novembre.",manga:["March Comes in Like a Lion","Barakamon — Naru","Chihayafuru — Chihaya"],bday:"29 novembre",bdayNum:{m:10,d:29}},
+];
+
+const ANNIVERSAIRES_LIST = [
+  {name:"Daoud",date:"1er janvier",m:0,d:1},{name:"Lucas T.",date:"4 janvier",m:0,d:4},{name:"Philippe Ondo",date:"4 janvier",m:0,d:4},{name:"Séréna",date:"6 janvier",m:0,d:6},{name:"Graziella",date:"8 janvier",m:0,d:8},{name:"Floriane Nao",date:"9 janvier",m:0,d:9},{name:"Lony Emmanuel",date:"15 janvier",m:0,d:15},{name:"Roys Lee",date:"29 janvier",m:0,d:29},
+  {name:"Clay",date:"11 février",m:1,d:11},{name:"Saske Kun",date:"18 février",m:1,d:18},{name:"Tina",date:"18 février",m:1,d:18},
+  {name:"Herta",date:"6 mars",m:2,d:6},{name:"Kévin",date:"7 mars",m:2,d:7},{name:"Suliane",date:"10 mars",m:2,d:10},{name:"Serge Abba",date:"12 mars",m:2,d:12},{name:"Wenceslas Mombo",date:"15 mars",m:2,d:15},{name:"Abigaëlle",date:"16 mars",m:2,d:16},{name:"NEVERHOOD",date:"24 mars",m:2,d:24},{name:"Mike / Miky",date:"27 mars",m:2,d:27},{name:"Virginie",date:"29 mars",m:2,d:29},
+  {name:"Gomes Jonathan",date:"3 avril",m:3,d:3},{name:"Jeanice",date:"13 avril",m:3,d:13},{name:"Adnan",date:"15 avril",m:3,d:15},{name:"Rémy",date:"17 avril",m:3,d:17},{name:"Traicy",date:"30 avril",m:3,d:30},
+  {name:"Jerrel",date:"1er mai",m:4,d:1},{name:"Junior MG",date:"9 mai",m:4,d:9},{name:"Ramses Ndong",date:"16 mai",m:4,d:16},{name:"Anthony",date:"20 mai",m:4,d:20},{name:"Brian Obame",date:"21 mai",m:4,d:21},{name:"Emmanuel Melrick",date:"23 mai",m:4,d:23},{name:"Lune",date:"31 mai",m:4,d:31},
+  {name:"Gabriel Gabibou",date:"4 juin",m:5,d:4},{name:"Ben Uchiwa",date:"12 juin",m:5,d:12},{name:"Thomas / M. Nsoley",date:"20 juin",m:5,d:20},{name:"Craig Ryan (fondateur)",date:"21 juin",m:5,d:21},{name:"Vaneck",date:"27 juin",m:5,d:27},
+  {name:"Loreena Maëlice",date:"11 juillet",m:6,d:11},{name:"Annaëlle",date:"16 juillet",m:6,d:16},{name:"BVSH",date:"18 juillet",m:6,d:18},{name:"Lucia",date:"25 juillet",m:6,d:25},{name:"Dorian XYZ",date:"27 juillet",m:6,d:27},
+  {name:"Jaïze Ben",date:"1er août",m:7,d:1},{name:"Sylver ED",date:"22 août",m:7,d:22},{name:"Kadi",date:"24 août",m:7,d:24},
+  {name:"Hugo",date:"30 septembre",m:8,d:30},
+  {name:"Christoff",date:"20 octobre",m:9,d:20},{name:"Fenela",date:"30 octobre",m:9,d:30},
+  {name:"Prunelle Come",date:"1er novembre",m:10,d:1},{name:"Oxance",date:"10 novembre",m:10,d:10},{name:"N'",date:"10 novembre",m:10,d:10},{name:"Grace Smyle",date:"16 novembre",m:10,d:16},{name:"Jeremih Noah",date:"22 novembre",m:10,d:22},{name:"Eric THE SVAGE",date:"24 novembre",m:10,d:24},{name:"Marie-Esther",date:"29 novembre",m:10,d:29},
+  {name:"Maxime MX Geek",date:"2 décembre",m:11,d:2},
+];
+
+const REGLES = [
+  "Si tu insultes ton aîné, tu sors. C'est la loi de la guilde, sans appel.",
+  "Quand on t'ajoute tu dois présenter : acte de naissance légalisé, demi-carte photo et RIB.",
+  "Makaga Goumin = Makaga Prime. Il n'y a pas de débat, il n'y en aura jamais.",
+  "Nul n'égale le JAIZE. Le faux Ben en sait quelque chose — et il l'accepte.",
+  "KATASANDÉ — règle universelle. On ne pose pas de questions sur KATASANDÉ.",
+  "Insulte Makaga, n'insulte pas son manga. (Lucas, avec toute l'intensité du monde)",
+  "Le lendemain de l'anniversaire de Naruto Uzumaki est un jour férié non officiel de la guilde.",
+  "Stéphanie a le droit absolu de dire «Non mon cœur» à Anthony en toutes circonstances.",
+];
+
+const MONTHS_FR = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
+
+// CITATIONS
+const cGrid = document.getElementById('citations-grid');
+CITATIONS.forEach(c=>{
+  const d=document.createElement('div'); d.className='citation-card';
+  d.innerHTML=`<p class="citation-text">${c.text}</p><p class="citation-meta"><strong>${c.author}</strong>${c.to?' → '+c.to:''}${c.date?' · '+c.date:''}</p>`;
+  cGrid.appendChild(d);
+});
+
+// MEMBRES FILTERS
+const FILTER_GROUPS=[{label:"Tous",key:"all"},{label:"Fondateur",key:"Fondateur"},{label:"Monarques",key:"Monarques"},{label:"Ordre Céleste",key:"Ordre Céleste"},{label:"New G",key:"New G"},{label:"Futurs Espoirs",key:"Futurs Espoirs"},{label:"Vieux Briscards",key:"Vieux Briscards"},{label:"Fantômes",key:"Fantômes"}];
+let activeFilter='all';
+const filtersEl=document.getElementById('filters');
+const mGrid=document.getElementById('membres-grid');
+FILTER_GROUPS.forEach(g=>{
+  const btn=document.createElement('button');
+  btn.className='filter-btn'+(g.key==='all'?' active':'');
+  btn.textContent=g.label;
+  btn.onclick=()=>{ activeFilter=g.key; document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderMembres(); };
+  filtersEl.appendChild(btn);
+});
+
+function renderMembres(){
+  const search=document.getElementById('search').value.toLowerCase();
+  mGrid.innerHTML='';
+  const filtered=MEMBRES.filter(m=>{
+    const mf=activeFilter==='all'||m.group===activeFilter;
+    const ms=!search||m.name.toLowerCase().includes(search)||(m.alias||'').toLowerCase().includes(search)||m.desc.toLowerCase().includes(search);
+    return mf&&ms;
+  });
+  if(!filtered.length){mGrid.innerHTML='<div class="no-results">Aucun membre trouvé.</div>';return;}
+  filtered.forEach((m,i)=>{
+    const card=document.createElement('div'); card.className='membre-card';
+    const init=m.name.trim()[0].toUpperCase();
+    const tags=m.manga.map(t=>`<span class="m-manga-tag">${t}</span>`).join('');
+    card.innerHTML=`<div class="m-initial">${init}</div><div class="m-inner"><span class="m-rank">${m.rank}</span><div class="m-name">${m.name}</div>${m.alias?`<div class="m-alias">${m.alias}</div>`:''}<p class="m-desc">${m.desc}</p><div class="m-manga">${tags}</div><div class="m-bday"><div class="m-bday-dot"></div>${m.bday}</div></div><div class="m-extra" id="ex${i}"><p class="m-extra-text">${m.extra}</p></div><span class="m-toggle">+ Lore</span>`;
+    card.querySelector('.m-toggle').onclick=e=>{
+      e.stopPropagation();
+      const ex=card.querySelector('.m-extra'), tog=card.querySelector('.m-toggle');
+      const open=ex.classList.toggle('open'); tog.textContent=open?'− Fermer':'+ Lore';
+    };
+    mGrid.appendChild(card);
+  });
+}
+renderMembres();
+document.getElementById('search').addEventListener('input',renderMembres);
+
+// ANNIVERSAIRES
+const today=new Date(), TM=today.getMonth(), TD=today.getDate();
+const todayBdays=ANNIVERSAIRES_LIST.filter(a=>a.m===TM&&a.d===TD);
+if(todayBdays.length){document.getElementById('today-banner').classList.add('visible');document.getElementById('today-names').textContent=todayBdays.map(a=>a.name).join(' & ');}
+const byMonth=Array.from({length:12},()=>[]);
+ANNIVERSAIRES_LIST.forEach(a=>byMonth[a.m].push(a));
+const bLayout=document.getElementById('bday-layout');
+byMonth.forEach((entries,mi)=>{
+  if(!entries.length)return;
+  const div=document.createElement('div'); div.className='bday-month';
+  div.innerHTML=`<div class="month-label">${MONTHS_FR[mi]}</div>`;
+  [...entries].sort((a,b)=>a.d-b.d).forEach(p=>{
+    const row=document.createElement('div'); const isT=p.m===TM&&p.d===TD;
+    row.className='bday-row'+(isT?' is-today':'');
+    row.innerHTML=`<span class="bday-name">${isT?'🎂 ':''}${p.name}</span><span class="bday-date">${p.date}</span>`;
+    div.appendChild(row);
+  });
+  bLayout.appendChild(div);
+});
+
+// RÈGLES
+const rList=document.getElementById('regles-list');
+REGLES.forEach((r,i)=>{
+  const d=document.createElement('div'); d.className='regle-item';
+  d.innerHTML=`<span class="regle-num">${String(i+1).padStart(2,'0')}</span><p class="regle-text">${r}</p>`;
+  rList.appendChild(d);
+});
+</script>
+</body>
+</html>
